@@ -8,5 +8,5 @@
     "go": "/home/ecoutu/.local/share/mise/shims/go",
     "gopls": "/home/ecoutu/.local/share/mise/shims/gopls"
   },
-  "conventionalCommits.scopes": ["config"]
+  "conventionalCommits.scopes": ["config", "vscode"]
 }
