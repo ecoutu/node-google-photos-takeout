@@ -1,0 +1,31 @@
+{
+  "name": "node-google-photos-takeout",
+  "version": "1.0.0",
+  "description": "A TypeScript project for processing Google Photos takeout data",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "watch": "tsc --watch",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "typescript",
+    "google-photos",
+    "takeout"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@types/klaw": "^3.0.7",
+    "dotenv": "^17.2.1",
+    "exiftool-vendored": "^30.3.0",
+    "klaw": "^4.1.0"
+  }
+}

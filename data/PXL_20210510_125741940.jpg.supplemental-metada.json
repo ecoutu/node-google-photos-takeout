@@ -1,0 +1,36 @@
+{
+  "title": "PXL_20210510_125741940.jpg",
+  "description": "",
+  "imageViews": "1",
+  "creationTime": {
+    "timestamp": "1620731316",
+    "formatted": "May 11, 2021, 11:08:36 AM UTC"
+  },
+  "photoTakenTime": {
+    "timestamp": "1620651461",
+    "formatted": "May 10, 2021, 12:57:41 PM UTC"
+  },
+  "geoData": {
+    "latitude": 45.514527799999996,
+    "longitude": -73.575375,
+    "altitude": 17.37,
+    "latitudeSpan": 0.0,
+    "longitudeSpan": 0.0
+  },
+  "geoDataExif": {
+    "latitude": 45.514527799999996,
+    "longitude": -73.575375,
+    "altitude": 17.37,
+    "latitudeSpan": 0.0,
+    "longitudeSpan": 0.0
+  },
+  "url": "https://photos.google.com/photo/AF1QipPM5_O3eWOlivAMBmVPMz-uXA7ReW_2xeTBCOBr",
+  "googlePhotosOrigin": {
+    "mobileUpload": {
+      "deviceFolder": {
+        "localFolderName": ""
+      },
+      "deviceType": "ANDROID_PHONE"
+    }
+  }
+}
