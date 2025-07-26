@@ -4,6 +4,7 @@ import { pipeline } from "node:stream/promises";
 import { getConfig } from "./config";
 import { jsonStreamWalker } from "./filewalker";
 import { extractMetadataGenerator } from "./metadata";
+import { extractExifGenerator } from "./exif";
 
 let counter = 0;
 
@@ -18,7 +19,12 @@ async function main(): Promise<void> {
     const jsonWalkerStream = Readable.from(jsonStreamWalker(config.rootPath));
 
     // Use pipeline with async generators
-    await pipeline(jsonWalkerStream, extractMetadataGenerator, loggerGenerator);
+    await pipeline(
+      jsonWalkerStream,
+      extractMetadataGenerator,
+      extractExifGenerator,
+      loggerGenerator
+    );
 
     console.log(`Total entries processed: ${counter}`);
   } catch (error) {
