@@ -1,12 +1,22 @@
-import klaw from "klaw";
+import klaw, { Item } from "klaw";
+import path from "node:path";
+
+type JsonStreamItem = Item;
 
 export const jsonStreamWalker = async function* (
-  path: string
-): AsyncGenerator<{ path: string; stats: { isDirectory: () => boolean } }> {
-  for await (const file of klaw(path)) {
-    if (file.stats.isDirectory() || !file.path.endsWith(".json")) {
+  rootPath: string
+): AsyncGenerator<JsonStreamItem> {
+  if (!rootPath) {
+    throw new Error("Root path is not defined");
+  }
+  for await (const item of klaw(rootPath)) {
+    if (
+      item.stats.isDirectory() ||
+      !path.extname(item.path).endsWith(".json") ||
+      path.basename(item.path) === "metadata.json"
+    ) {
       continue;
     }
-    yield file;
+    yield item;
   }
 };

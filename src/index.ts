@@ -1,21 +1,38 @@
+import process from "node:process";
+import { Readable } from "node:stream";
+import { pipeline } from "node:stream/promises";
+import { getConfig } from "./config";
 import { jsonStreamWalker } from "./filewalker";
-let counter = 0;
-const loggerStream = async function () {
-  for await (const entry of jsonStreamWalker(
-    "/trunk/backups/google.com/emma.coutu.io/2024-04-24/Takeout/Google Photos"
-  )) {
-    console.log(entry.path);
-    counter++;
-  }
-};
 
-/**
- * Main entry point for the application
- */
+let counter = 0;
 
 async function main(): Promise<void> {
-  await loggerStream();
-  console.log(`Total entries processed: ${counter}`);
+  try {
+    const config = getConfig();
+
+    if (!config.rootPath) {
+      console.error("Root path is not defined in the configuration.");
+      process.exit(1);
+    }
+    const jsonWalkerStream = Readable.from(jsonStreamWalker(config.rootPath));
+
+    // Use pipeline with async generators
+    await pipeline(jsonWalkerStream, loggerGenerator);
+
+    console.log(`Total entries processed: ${counter}`);
+  } catch (error) {
+    console.error("An error occurred during processing:", error);
+    process.exit(1);
+  }
+}
+
+// Async generator for logging results
+async function* loggerGenerator(source: AsyncIterable<any>) {
+  for await (const metadataResult of source) {
+    console.log(metadataResult);
+    counter++;
+    console.log("Processed entry count:", counter);
+  }
 }
 
 // Run the main function if this file is executed directly
