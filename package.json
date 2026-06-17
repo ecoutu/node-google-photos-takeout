@@ -25,7 +25,7 @@
   "dependencies": {
     "@types/klaw": "^3.0.7",
     "dotenv": "^17.2.1",
-    "exiftool-vendored": "^30.3.0",
+    "exiftool-vendored": "^35.19.0",
     "klaw": "^4.1.0"
   }
 }
